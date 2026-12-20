@@ -109,3 +109,32 @@
     .leaf-home__rest { gap: 3.4vh; }
   }
 }
+
+/* Keep the call in the remaining space below the clock. */
+.leaf-home__content[data-call] {
+  padding-inline: 5.75cqw;
+  overflow: hidden;
+}
+.leaf-home__content[data-call] .leaf-home__time { flex: none; margin-top: 1.5vh; }
+.leaf-home__content[data-call] time { font-size: clamp(3.5rem,min(7cqw,11vh),9rem); }
+.leaf-home__content[data-call] .leaf-home__date { font-size: clamp(1rem,1.45cqw,2rem); }
+.leaf-home__content[data-call] .leaf-home__rest {
+  --home-conversation-height: 100%;
+  min-height: 0;
+  flex: 1;
+  width: min(100%, clamp(28.5rem, 32cqw, 42rem));
+}
+.leaf-home__scene[data-call][data-home-background="ambience"]::before {
+  background: linear-gradient(90deg,#15101de6,#15101fc4 31%,transparent 69%);
+}
+@container (max-width: 42rem) {
+  .leaf-home__content[data-call] { padding: 0 1.75cqw max(.45rem, env(safe-area-inset-bottom)); }
+  .leaf-home__content[data-call] .leaf-home__rest { width: min(100%,32rem); }
+  .leaf-home__content[data-call] .leaf-home__time { display: none; }
+  .leaf-home__scene[data-call]::before, .leaf-home__scene[data-call][data-home-background="ambience"]::before {
+    background: linear-gradient(180deg,transparent 6%,#19152499 15%,#1a1325c2 37%,#171221b0 65%,#15111fdd);
+  }
+}
+@media (max-height: 35rem) {
+  .leaf-home__content[data-call] .leaf-home__time { display: none; }
+}

@@ -77,15 +77,15 @@ function Dashboard() {
     },
   }), [portrait, useAmbience])
   const scene = (
-    <div className="leaf-home__scene" data-home-background={useAmbience ? "ambience" : "avatar"}>
+    <div className="leaf-home__scene" data-call={mode === "call" || undefined} data-home-background={useAmbience ? "ambience" : "avatar"}>
       {!useAmbience && <div ref={setPortrait} className="leaf-home__portrait" />}
     </div>
   )
   return (
     <section data-slot="home-dashboard" className="leaf-home" aria-label={t("homeMode")}>
       {backdrop ? createPortal(<div data-plugin-css="home" className="h-full">{scene}</div>, backdrop) : scene}
-      <div className="leaf-home__content" data-slot="home-scroll">
-        {mode !== "call" && <Clock />}
+      <div className="leaf-home__content" data-call={mode === "call" || undefined} data-slot="home-scroll">
+        <Clock />
         <div className="leaf-home__rest" data-slot="home-controls">
           {mode === "idle" && <PluginExtensionSlot targetPluginId="home" slotId="media" context={{ backdrop }} />}
           <PluginExtensionSlot targetPluginId="home" slotId="conversation" context={context} />
