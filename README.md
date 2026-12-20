@@ -1,0 +1,38 @@
+# Leaf Home
+
+Home is a frontend-only RedLeaf extension. The regular app entry is `/apps/home`.
+The shell keeps `/home` as a bookmark alias and owns the device startup switch.
+There is no additional server, dependency on an agent or separate installed PWA.
+
+## Contributions
+
+Each provider registers its own UI through `frontend.extensions` with target `home`.
+Leaf loads it inside the provider's scoped CSS boundary. Keep one contributor per
+position in the default distribution. Missing providers leave the position empty.
+
+| Slot | Shipped by | Context |
+| --- | --- | --- |
+| weather | Presence | Renders fresh conditions beside the date. |
+| media | Smart Home | Optional backdrop element for artwork light. Uses the existing music store. |
+| conversation | Nova | Optional portrait element and a setMode callback accepting idle, prompt or call. Reset to idle on unmount. |
+| agent-settings | Nova | Renders the shared agent picker and validates LIVE selection. |
+
+The host controls presentation only. Voice, playback, permissions and location
+remain with their providers. Home never receives their credentials or media.
+Calls require a configured Leaf Voice provider through Nova.
+
+## Build and verify
+
+Place redbamboo-packages alongside this checkout, use the versions in web/package.json
+and run the following from web.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+pnpm run typecheck
+pnpm run build:pkg
+```
+
+Package the repository using RedLeaf's build-leafpkg.ps1. Only pair it with
+a shell supporting Home takeover. Verify a single entry in the app switcher and
+Settings, startup opt-out, bookmarks, missing providers and an unavailable microphone.

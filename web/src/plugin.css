@@ -1,0 +1,111 @@
+/* Compiled per-plugin Tailwind for the .leafpkg bundle. Theme + utilities only:
+   the RedLeaf shell already ships preflight and base styles, so this file must
+   never re-emit them. */
+@import "@redbamboo/ui/tokens.css";
+
+@layer theme, base, components, utilities, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./";
+
+.leaf-home {
+  --home-glass: inset 0 0 0 1px #ffffff25;
+  container-type: inline-size;
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  isolation: isolate;
+  color: #fdf9f6;
+  font-family: "Inter Variable", Inter, var(--font-sans);
+  font-weight: 500;
+}
+.leaf-home__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: inline-size;
+  pointer-events: none;
+  background: #19161f;
+}
+.leaf-home__portrait {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 74%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -2;
+}
+.leaf-home__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 5%; }
+.leaf-home__scene::before, .leaf-home__scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.leaf-home__scene::before {
+  background: linear-gradient(90deg,#15131d 0%,#1b1822 26%,#1b1721de 34%,#1b16217a 44%,transparent 61%),
+              linear-gradient(0deg,#120e1ad4,#120e1a08 33%,transparent 62%);
+}
+.leaf-home__scene::after {
+  background: radial-gradient(ellipse at 5% 100%,#59305466,transparent 48%),
+              radial-gradient(ellipse at 22% -30%,#a660304d,transparent 54%);
+}
+.leaf-home__scene[data-home-background="ambience"] {
+  background: transparent;
+}
+.leaf-home__scene[data-home-background="ambience"]::before {
+  background: linear-gradient(90deg,#100e1acc,#100e1a99 35%,transparent 70%);
+}
+.leaf-home__scene[data-home-background="ambience"]::after { content: none; }
+.leaf-home__content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: auto;
+  padding: max(env(safe-area-inset-top), 3.25cqw) 4.45cqw max(env(safe-area-inset-bottom), 3.95cqw);
+  font-size: clamp(1rem, 1.57cqw, 1.5rem);
+  letter-spacing: -.018em;
+}
+.leaf-home__date { display: flex; align-items: center; }
+.leaf-home__time { margin-top: min(3cqw,4vh); }
+.leaf-home time {
+  display: block;
+  font-size: clamp(4.5rem,min(12.15cqw,21vh),13rem);
+  font-weight: 270;
+  letter-spacing: -.082em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 .45cqw -.62cqw;
+}
+.leaf-home__date { text-transform: capitalize; flex-wrap: wrap; font-weight: 430; color: #f6edf4; font-size: clamp(1rem,1.78cqw,2rem); gap: 1.25cqw; letter-spacing: -.025em; }
+.leaf-home__rest {
+  display: flex;
+  flex-direction: column;
+  gap: min(3.45cqw,6vh);
+  margin-top: auto;
+  align-items: flex-start;
+  padding-top: 1rem;
+  width: min(100%, max(32rem,41cqw));
+}
+@container (max-width: 42rem) {
+  .leaf-home__content { padding: max(1.2rem, env(safe-area-inset-top)) 5cqw max(1.5rem, env(safe-area-inset-bottom)); }
+  .leaf-home__portrait { width: 100%; }
+  .leaf-home__portrait img { object-position: center 20%; }
+  .leaf-home__scene[data-home-background="ambience"]::before {
+    background: linear-gradient(180deg,transparent 8%,#100e1a66 32%,#100e1ac9 62%,#100e1add);
+  }
+  .leaf-home__scene::before { background: linear-gradient(180deg,#100e1ac2,transparent 30%,#100e1a55 53%,#100e1add 72%,#100e1a); }
+  .leaf-home__time { margin-top: auto; }
+  .leaf-home__rest { margin-top: 0; gap: 1.3rem; }
+  .leaf-home__time + .leaf-home__rest { padding-top: 1.4rem; }
+  .leaf-home__rest { width: min(100%, 31rem); }
+}
+@media (max-height: 820px) {
+  @container (min-width: 42rem) {
+    .leaf-home__content { padding-block: 2.5vh 3.3vh; }
+    .leaf-home__time { margin-top: 1.8vh; }
+    .leaf-home__rest { gap: 3.4vh; }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "home",
+  "name": "Home",
+  "version": "0.1.0",
+  "kernelApi": "^0.1.25",
+  "description": "Clock, weather, music and conversation on the RedLeaf welcome page.",
+  "icon": "ph-house",
+  "color": "leaf-green",
+  "group": "core",
+  "frontend": {
+    "package": "@redbamboo/plugin-home",
+    "route": "/apps/home",
+    "pwa": false,
+    "settings": {},
+    "slots": [
+      {
+        "id": "weather",
+        "description": "Current local conditions beside the date"
+      },
+      {
+        "id": "media",
+        "description": "Compact playback controls"
+      },
+      {
+        "id": "conversation",
+        "description": "Conversation controls for the active agent"
+      },
+      {
+        "id": "agent-settings",
+        "description": "Agent selection for Home"
+      }
+    ]
+  }
+}
