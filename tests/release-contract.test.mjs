@@ -19,6 +19,11 @@ test("Home is one optional frontend-only extension with one version", () => {
   assert.throws(() => validateInput({ ...input, backendProject: "src/Dummy.csproj" }, manifest, packageJson), /unexpected or missing fields/)
 })
 
+test("shells that do not hand /home and startup to this extension are refused", () => {
+  // No RedLeaf release with kernel API 0.1.25 has the alias, the startup switch or the backdrop Home draws in.
+  assert.equal(manifest.kernelApi, "^0.1.26")
+})
+
 test("the release toolchain is the one the repository pins", () => {
   assert.equal(JSON.parse(read("global.json")).sdk.version, input.toolchain.dotnetSdk)
   assert.equal(packageJson.engines.node, input.toolchain.node)

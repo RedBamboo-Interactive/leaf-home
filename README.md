@@ -33,8 +33,8 @@ pnpm run typecheck
 pnpm run build:pkg
 ```
 
-Package the repository using RedLeaf's build-leafpkg.ps1. Only pair it with
-a shell supporting Home takeover. Verify a single entry in the app switcher and
+Package the repository using RedLeaf's build-leafpkg.ps1. kernelApi starts at the first
+released shell that hands `/home` over to this extension. Verify a single entry in the app switcher and
 Settings, startup opt-out, bookmarks, missing providers and an unavailable microphone.
 
 ## Release

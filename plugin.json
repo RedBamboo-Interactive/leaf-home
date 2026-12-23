@@ -2,7 +2,7 @@
   "id": "home",
   "name": "Home",
   "version": "0.1.0",
-  "kernelApi": "^0.1.25",
+  "kernelApi": "^0.1.26",
   "description": "Clock, weather, music and conversation on the RedLeaf welcome page.",
   "icon": "ph-house",
   "color": "leaf-green",
