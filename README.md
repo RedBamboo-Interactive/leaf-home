@@ -36,3 +36,11 @@ pnpm run build:pkg
 Package the repository using RedLeaf's build-leafpkg.ps1. Only pair it with
 a shell supporting Home takeover. Verify a single entry in the app switcher and
 Settings, startup opt-out, bookmarks, missing providers and an unavailable microphone.
+
+## Release
+
+Leaf's Nightly builds this repository with the generic extension recipe. The inputs are
+`release/producer-input.v1.json`, `scripts/release/metadata.mjs` and `global.json`; the
+.NET SDK there runs RedLeaf's packer, Home has no .NET code. The builder supplies the RedLeaf
+and redbamboo-packages commits, so none is committed here. `pnpm test` includes the release
+contract. Keep the version equal in plugin.json, the producer input and web/package.json.
