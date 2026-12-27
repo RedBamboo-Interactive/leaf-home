@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react"
 import { createPortal } from "react-dom"
 import { useLocation } from "react-router-dom"
-import { HomeDisplaySettings, HomeFullscreenSetup, HomeIdleDimmer, useHomeDisplay } from "./HomeDisplay"
+import { HomeDisplaySettings, HomeIdleDimmer, useHomeDisplay } from "./HomeDisplay"
+import { HomeFullscreenSetup } from "./HomeFullscreen"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SettingRow } from "@redbamboo/ui"
 import { createLocalStore, PluginExtensionSlot, useAuth, useLocalStore } from "@redbamboo/utility"
 import { migrateBackground } from "./background"
@@ -65,18 +66,19 @@ function Clock() {
 export function HomePage() {
   const { user } = useAuth()
   const { search } = useLocation()
+  const dimAfter = useHomeDisplay(Boolean(user))
   if (!user) return null
   if (new URLSearchParams(search).get("install") === "fullscreen") return <HomeFullscreenSetup />
-  return <Dashboard key={user.id} />
+  return <Dashboard key={user.id} dimAfter={dimAfter} />
 }
 
-function Dashboard() {
+function Dashboard({ dimAfter }: { dimAfter: number }) {
   const { t } = useHomeText()
   const { useAmbience } = useBackground()
   const [backdrop] = useState(() => document.querySelector<HTMLElement>('[data-slot="home-backdrop"]'))
   const [portrait, setPortrait] = useState<HTMLDivElement | null>(null)
   const [mode, setMode] = useState<"idle" | "prompt" | "call">("idle")
-  const dimAfter = useHomeDisplay()
+
   const context = useMemo(() => ({
     portrait: useAmbience ? null : portrait,
     setMode(value: unknown) {

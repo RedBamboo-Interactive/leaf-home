@@ -1,20 +1,42 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
-import { Link, useNavigate } from "react-router-dom"
-import { Button, buttonVariants, SectionHeader, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SettingRow, Switch } from "@redbamboo/ui"
+import { buttonVariants, SectionHeader, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SettingRow, Switch } from "@redbamboo/ui"
+import { fullscreenSetupPath, HomeFullscreenButton } from "./HomeFullscreen"
 import { createLocalStore, useLocalStore } from "@redbamboo/utility"
 import { useHomeText } from "./home-text"
-import { keepScreenAwake } from "./screen-wake-lock"
+import { keepScreenAwake, type WakeStatus } from "./screen-wake-lock"
 
 const displayStore = createLocalStore("leaf:home-display", { keepAwake: false, dimAfter: "off" })
 const dimMinutes = ["1", "5", "15"]
 
-export function useHomeDisplay() {
+let wakeStatus: WakeStatus = "idle"
+const wakeListeners = new Set<() => void>()
+
+function reportWakeStatus(status: WakeStatus) {
+  if (wakeStatus === status) return
+  wakeStatus = status
+  wakeListeners.forEach(listener => listener())
+}
+
+function subscribeWakeStatus(listener: () => void) {
+  wakeListeners.add(listener)
+  return () => { wakeListeners.delete(listener) }
+}
+
+const wakeHint = {
+  idle: "keepScreenAwakeHint",
+  requesting: "keepScreenAwakeRequesting",
+  active: "keepScreenAwakeActive",
+  blocked: "keepScreenAwakeBlocked",
+  released: "keepScreenAwakeReleased",
+} as const
+
+export function useHomeDisplay(signedIn: boolean) {
   const { keepAwake, dimAfter } = useLocalStore(displayStore)
   const wakeLock = navigator.wakeLock
   useEffect(() => {
-    if (keepAwake === true && wakeLock) return keepScreenAwake(document, wakeLock)
-  }, [keepAwake, wakeLock])
+    if (signedIn && keepAwake === true && wakeLock) return keepScreenAwake(document, wakeLock, reportWakeStatus)
+  }, [signedIn, keepAwake, wakeLock])
   return dimMinutes.includes(dimAfter) ? Number(dimAfter) : 0
 }
 
@@ -22,6 +44,8 @@ export function HomeDisplaySettings() {
   const { t, locale } = useHomeText()
   const { keepAwake, dimAfter } = useLocalStore(displayStore)
   const wakeSupported = Boolean(navigator.wakeLock)
+  const status = useSyncExternalStore(subscribeWakeStatus, () => wakeStatus)
+  const hint = !window.isSecureContext ? "keepScreenAwakeInsecure" : wakeSupported ? wakeHint[status] : "keepScreenAwakeUnavailable"
   const value = dimMinutes.includes(dimAfter) ? dimAfter : "off"
   const formatMinutes = (minutes: string) => locale.number(Number(minutes), {
     style: "unit", unit: "minute", unitDisplay: "short",
@@ -29,12 +53,17 @@ export function HomeDisplaySettings() {
   return (
     <div className="mt-4">
       <SectionHeader>{t("onThisDevice")}</SectionHeader>
+      {document.fullscreenEnabled && (
+        <SettingRow label={t("fullscreenCurrent")}>
+          <HomeFullscreenButton />
+        </SettingRow>
+      )}
       <SettingRow label={t("fullscreenOnLaunch")} hint={t("fullscreenOnLaunchHint")}>
-        <a className={buttonVariants({ variant: "outline", size: "sm" })} href="/apps/home?install=fullscreen">
+        <a className={buttonVariants({ variant: "outline", size: "sm" })} href={fullscreenSetupPath}>
           {t("fullscreenSetup")}
         </a>
       </SettingRow>
-      <SettingRow label={t("keepScreenAwake")} hint={t(wakeSupported ? "keepScreenAwakeHint" : "keepScreenAwakeUnavailable")}>
+      <SettingRow label={t("keepScreenAwake")} hint={t(hint)}>
         <Switch
           aria-label={t("keepScreenAwake")}
           data-setting-path="home.keepAwake"
@@ -57,35 +86,6 @@ export function HomeDisplaySettings() {
         </Select>
       </SettingRow>
     </div>
-  )
-}
-
-export function HomeFullscreenSetup() {
-  const { t } = useHomeText()
-  const navigate = useNavigate()
-  const [failed, setFailed] = useState(false)
-
-  async function enterFullscreen() {
-    try {
-      await document.documentElement.requestFullscreen()
-      navigate("/apps/home", { replace: true })
-    } catch {
-      setFailed(true)
-    }
-  }
-
-  return (
-    <section className="flex h-full flex-col items-center justify-center gap-4 overflow-auto p-6 text-center">
-      <h1 className="text-xl font-semibold">{t("fullscreenOnLaunch")}</h1>
-      <p className="max-w-md text-sm text-text-muted">{t("fullscreenInstallInstructions")}</p>
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <Link className={buttonVariants({ variant: "ghost" })} to="/apps/home" replace>{t("backToHome")}</Link>
-        {document.fullscreenEnabled && (
-          <Button variant="outline" onClick={() => void enterFullscreen()}>{t("fullscreenNow")}</Button>
-        )}
-      </div>
-      {failed && <p role="status" className="text-sm text-text-muted">{t("fullscreenUnavailable")}</p>}
-    </section>
   )
 }
 
