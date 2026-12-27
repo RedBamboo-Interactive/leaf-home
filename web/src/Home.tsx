@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { createPortal } from "react-dom"
 import { useLocation } from "react-router-dom"
-import { HomeDisplaySettings, HomeIdleDimmer, useHomeDisplay } from "./HomeDisplay"
+import { HomeDisplaySettings, useHomeWakeLock } from "./HomeDisplay"
 import { HomeFullscreenSetup } from "./HomeFullscreen"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SettingRow } from "@redbamboo/ui"
 import { createLocalStore, PluginExtensionSlot, useAuth, useLocalStore } from "@redbamboo/utility"
@@ -66,13 +66,13 @@ function Clock() {
 export function HomePage() {
   const { user } = useAuth()
   const { search } = useLocation()
-  const dimAfter = useHomeDisplay(Boolean(user))
+  useHomeWakeLock(Boolean(user))
   if (!user) return null
   if (new URLSearchParams(search).get("install") === "fullscreen") return <HomeFullscreenSetup />
-  return <Dashboard key={user.id} dimAfter={dimAfter} />
+  return <Dashboard key={user.id} />
 }
 
-function Dashboard({ dimAfter }: { dimAfter: number }) {
+function Dashboard() {
   const { t } = useHomeText()
   const { useAmbience } = useBackground()
   const [backdrop] = useState(() => document.querySelector<HTMLElement>('[data-slot="home-backdrop"]'))
@@ -92,7 +92,6 @@ function Dashboard({ dimAfter }: { dimAfter: number }) {
   )
   return (
     <section data-slot="home-dashboard" className="leaf-home" aria-label={t("homeMode")}>
-      {dimAfter > 0 && mode === "idle" && <HomeIdleDimmer key={dimAfter} minutes={dimAfter} />}
       {backdrop ? createPortal(<div data-plugin-css="home" className="h-full">{scene}</div>, backdrop) : scene}
       <div className="leaf-home__content" data-call={mode === "call" || undefined} data-slot="home-scroll">
         <Clock />
