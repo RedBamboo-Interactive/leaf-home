@@ -2,5 +2,20 @@
   "homeMode": "Modus für zu Hause",
   "homeAmbience": "Ambience",
   "homeAvatar": "Agentenavatar",
-  "homeBackground": "Hintergrund"
+  "homeBackground": "Hintergrund",
+  "onThisDevice": "Auf diesem Gerät",
+  "fullscreenOnLaunch": "Vollbild beim Start",
+  "fullscreenOnLaunchHint": "Installiere eine eigene Home-Verknüpfung für dieses Gerät.",
+  "fullscreenSetup": "Einrichten",
+  "keepScreenAwake": "Bildschirm eingeschaltet lassen",
+  "keepScreenAwakeHint": "Solange Home sichtbar ist. Der Energiesparmodus kann dies übergehen.",
+  "keepScreenAwakeUnavailable": "Erfordert HTTPS und einen Browser, der den Bildschirm wach halten kann.",
+  "dimWhenIdle": "Bei Inaktivität abdunkeln",
+  "dimWhenIdleHint": "Dunkelt Home ab, bis du den Bildschirm berührst oder eine Taste drückst.",
+  "dimOff": "Aus",
+  "fullscreenInstallInstructions": "Wähle im Browsermenü «App installieren» oder «Zum Startbildschirm hinzufügen». Öffne RedLeaf Home vom Startbildschirm aus, um im Vollbild zu starten.",
+  "backToHome": "Zurück zu Home",
+  "fullscreenNow": "Jetzt im Vollbild öffnen",
+  "fullscreenUnavailable": "Der Browser hat den Vollbildmodus verweigert.",
+  "restoreDisplay": "Anzeige wieder aufhellen"
 }

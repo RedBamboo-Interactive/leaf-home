@@ -138,3 +138,15 @@
 @media (max-height: 35rem) {
   .leaf-home__content[data-call] .leaf-home__time { display: none; }
 }
+
+.leaf-home__dimmer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: rgb(0 0 0 / 65%);
+}

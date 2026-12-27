@@ -2,5 +2,20 @@
   "homeMode": "Mode maison",
   "homeAmbience": "Ambience",
   "homeAvatar": "Avatar de l’agent",
-  "homeBackground": "Arrière-plan"
+  "homeBackground": "Arrière-plan",
+  "onThisDevice": "Sur cet appareil",
+  "fullscreenOnLaunch": "Plein écran au lancement",
+  "fullscreenOnLaunchHint": "Installe un raccourci distinct vers l’accueil sur cet appareil.",
+  "fullscreenSetup": "Configurer",
+  "keepScreenAwake": "Garder l’écran allumé",
+  "keepScreenAwakeHint": "Tant que l’accueil est visible. Le mode économie d’énergie peut prendre le dessus.",
+  "keepScreenAwakeUnavailable": "Nécessite HTTPS et un navigateur capable de garder l’écran allumé.",
+  "dimWhenIdle": "Assombrir en cas d’inactivité",
+  "dimWhenIdleHint": "Assombrit l’accueil jusqu’à ce que tu touches l’écran ou appuies sur une touche.",
+  "dimOff": "Désactivé",
+  "fullscreenInstallInstructions": "Dans le menu du navigateur, choisis Installer l’application ou Ajouter à l’écran d’accueil. Ouvre RedLeaf Home depuis l’écran d’accueil pour démarrer en plein écran.",
+  "backToHome": "Retour à l’accueil",
+  "fullscreenNow": "Passer en plein écran",
+  "fullscreenUnavailable": "Le navigateur a refusé le plein écran.",
+  "restoreDisplay": "Rétablir la luminosité de l’affichage"
 }

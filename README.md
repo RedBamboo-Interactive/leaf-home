@@ -2,7 +2,9 @@
 
 Home is a frontend-only RedLeaf extension. The regular app entry is `/apps/home`.
 The shell keeps `/home` as a bookmark alias and owns the device startup switch.
-There is no additional server, dependency on an agent or separate installed PWA.
+Home has no additional server or dependency on an agent. Its device display settings use the
+browser's local storage. Fullscreen on launch uses the optional RedLeaf Home shortcut supplied
+by the shell. Configure it in Settings → Home on the device where it will run.
 
 ## Contributions
 

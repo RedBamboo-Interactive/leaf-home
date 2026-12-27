@@ -2,5 +2,20 @@
   "homeMode": "Modalità casa",
   "homeAmbience": "Ambience",
   "homeAvatar": "Avatar dell’agente",
-  "homeBackground": "Sfondo"
+  "homeBackground": "Sfondo",
+  "onThisDevice": "Su questo dispositivo",
+  "fullscreenOnLaunch": "Schermo intero all’avvio",
+  "fullscreenOnLaunchHint": "Installa un collegamento separato a Home per questo dispositivo.",
+  "fullscreenSetup": "Configura",
+  "keepScreenAwake": "Mantieni lo schermo acceso",
+  "keepScreenAwakeHint": "Finché Home è visibile. Il risparmio energetico può avere la precedenza.",
+  "keepScreenAwakeUnavailable": "Richiede HTTPS e un browser che possa mantenere lo schermo acceso.",
+  "dimWhenIdle": "Oscura quando inattivo",
+  "dimWhenIdleHint": "Oscura Home finché non tocchi lo schermo o premi un tasto.",
+  "dimOff": "Disattivato",
+  "fullscreenInstallInstructions": "Nel menu del browser, scegli Installa app o Aggiungi alla schermata Home. Apri RedLeaf Home dalla schermata Home per avviare l’app a schermo intero.",
+  "backToHome": "Torna a Home",
+  "fullscreenNow": "Passa a schermo intero",
+  "fullscreenUnavailable": "Il browser ha rifiutato la modalità a schermo intero.",
+  "restoreDisplay": "Ripristina la luminosità del display"
 }

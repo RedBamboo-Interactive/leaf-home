@@ -2,5 +2,20 @@
   "homeMode": "Home mode",
   "homeAmbience": "Ambience",
   "homeAvatar": "Agent avatar",
-  "homeBackground": "Background"
+  "homeBackground": "Background",
+  "onThisDevice": "On this device",
+  "fullscreenOnLaunch": "Fullscreen on launch",
+  "fullscreenOnLaunchHint": "Install a separate Home shortcut for this device.",
+  "fullscreenSetup": "Set up",
+  "keepScreenAwake": "Keep screen awake",
+  "keepScreenAwakeHint": "While Home is visible. Battery saver can override this.",
+  "keepScreenAwakeUnavailable": "Requires HTTPS and a browser with screen wake lock.",
+  "dimWhenIdle": "Dim when idle",
+  "dimWhenIdleHint": "Darkens Home until you touch the screen or press a key.",
+  "dimOff": "Off",
+  "fullscreenInstallInstructions": "In your browser menu, choose Install app or Add to Home screen. Open RedLeaf Home from your home screen to launch fullscreen.",
+  "backToHome": "Back to Home",
+  "fullscreenNow": "Enter fullscreen now",
+  "fullscreenUnavailable": "The browser declined fullscreen.",
+  "restoreDisplay": "Restore display brightness"
 }
