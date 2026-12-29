@@ -15,6 +15,7 @@ position in the default distribution. Missing providers leave the position empty
 | Slot | Shipped by | Context |
 | --- | --- | --- |
 | weather | Presence | Renders fresh conditions beside the date. |
+| widgets | Optional extensions | Compact status and navigation below the clock, hidden during prompts and calls. |
 | media | Smart Home | Optional backdrop element for artwork light. Uses the existing music store. |
 | conversation | Nova | Optional portrait element and a setMode callback accepting idle, prompt or call. Reset to idle on unmount. |
 | agent-settings | Nova | Renders the shared agent picker and validates LIVE selection. |

@@ -95,6 +95,7 @@ function Dashboard() {
       {backdrop ? createPortal(<div data-plugin-css="home" className="h-full">{scene}</div>, backdrop) : scene}
       <div className="leaf-home__content" data-call={mode === "call" || undefined} data-slot="home-scroll">
         <Clock />
+        {mode === "idle" && <PluginExtensionSlot targetPluginId="home" slotId="widgets" />}
         <div className="leaf-home__rest" data-slot="home-controls">
           {mode === "idle" && <PluginExtensionSlot targetPluginId="home" slotId="media" context={{ backdrop }} />}
           <PluginExtensionSlot targetPluginId="home" slotId="conversation" context={context} />

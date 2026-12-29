@@ -8,7 +8,7 @@ test("Home is independent of optional contributors and has one ordinary settings
   assert.equal(m.frontend.route, "/apps/home")
   assert.equal(m.frontend.pwa, false)
   assert.deepEqual(m.frontend.settings, {})
-  assert.deepEqual(m.frontend.slots.map(s => s.id), ["weather", "media", "conversation", "agent-settings"])
+  assert.deepEqual(m.frontend.slots.map(s => s.id), ["weather", "widgets", "media", "conversation", "agent-settings"])
   assert.equal(m.backend, undefined)
   assert.deepEqual(m.requires ?? [], [])
 })

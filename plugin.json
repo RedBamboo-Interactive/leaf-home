@@ -18,6 +18,10 @@
         "description": "Current local conditions beside the date"
       },
       {
+        "id": "widgets",
+        "description": "Small links and status widgets below the clock"
+      },
+      {
         "id": "media",
         "description": "Compact playback controls"
       },
